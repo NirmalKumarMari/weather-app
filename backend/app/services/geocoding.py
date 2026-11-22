@@ -191,7 +191,11 @@ async def geocode(query: str) -> GeocodeResult:
     return result
 
 
+FUZZY_BUDGET_SECONDS = 6.0  # stop trying typo variants after this, so "not found" stays fast
+
+
 async def _geocode_uncached(q: str) -> GeocodeResult:
+    started = time.monotonic()
     kind = detect_input_type(q)
 
     # 1. Coordinates
@@ -245,9 +249,10 @@ async def _geocode_uncached(q: str) -> GeocodeResult:
         return GeocodeResult(query=q, input_type="city", best=locs[0], alternatives=locs[1:5], fuzzy=True)
 
     # 6. Fuzzy fallback for typos: try shorter prefixes ("Londn" -> "Lond" -> London)
-    for cut in range(1, 4):
+    # (cut=1 was already searched above for names of 5+ characters)
+    for cut in range(2 if len(name) >= 5 else 1, 4):
         prefix = name[:-cut]
-        if len(prefix) < 3:
+        if len(prefix) < 3 or time.monotonic() - started > FUZZY_BUDGET_SECONDS:
             break
         candidates = await _search_open_meteo(prefix)
         good = [r for r in candidates if _similarity(r.get("name", ""), name) >= 0.6]
