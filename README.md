@@ -9,6 +9,7 @@ A web app for travelers: enter any location (city, zip/postal code, landmark or 
 ---
 
 ## Table of contents
+1. [Features mapped to the assessment](#features-mapped-to-the-assessment)
 2. [Architecture](#architecture)
 3. [Project structure](#project-structure)
 4. [Setup & run](#setup--run)
@@ -17,6 +18,7 @@ A web app for travelers: enter any location (city, zip/postal code, landmark or 
 7. [API reference](#api-reference)
 8. [Design decisions](#design-decisions)
 9. [Known limitations](#known-limitations)
+10. [About PM Accelerator](#about-pm-accelerator)
 
 ---
 
@@ -34,7 +36,7 @@ A web app for travelers: enter any location (city, zip/postal code, landmark or 
 | **1.2 Error handling** | `ErrorBanner` with specific messages for: location not found, invalid dates, upstream API failure, upstream timeout, rate limiting, backend unreachable, offline (`navigator.onLine` banner), geolocation denied. Loading spinners everywhere; previous results stay visible when a new request fails |
 | Responsive (desktop, tablet, phone) | CSS Grid (`auto-fit`/`minmax`) + Flexbox + media queries at 1024px and 640px; the saved-trips table becomes labelled cards on phones; no horizontal scrolling (verified with Playwright on iPad and iPhone 13 viewports) |
 | Think like a traveler | **Travel tips** (what to pack / health / plan your day): umbrella, layers for big temperature swings, sunscreen for high UV, AQI warnings, "feels hotter/colder" alerts, best sightseeing day, local sunset time. °C/°F toggle. "Did you mean…?" for ambiguous or misspelled places |
-| Name + PM Accelerator info | Footer on every page + **About** page with a clearly marked placeholder for the official PM Accelerator description |
+| Name + PM Accelerator info | Footer on every page + **About** page with the PM Accelerator description |
 
 ### Tech Assessment #2: Backend (FastAPI + SQLModel + SQLite)
 
@@ -136,7 +138,7 @@ weather-app/
 
 **Prerequisites:** Python 3.10+ and Node.js 18+ (tested with Python 3.13 and Node 22).
 
-### Option A: one command (macOS / Linux / Git Bash)
+### Option A: one command (macOS / Linux / Git Bash on Windows)
 
 ```bash
 ./start.sh
@@ -186,7 +188,7 @@ Open-Meteo, Nominatim and OpenStreetMap tiles need **no API key**. Nominatim req
 
 ```bash
 cd backend
-source .venv/bin/activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pytest -q
 ```
 
@@ -263,6 +265,29 @@ Error example:
 
 ## About PM Accelerator
 
-> **[PLACEHOLDER: paste the official PM Accelerator description from their LinkedIn page ("Product Manager Accelerator") here.]**
+*Official description from [Product Manager Accelerator on LinkedIn](https://www.linkedin.com/school/pmaccelerator/about/) · Website: [pmaccelerator.io](https://www.pmaccelerator.io/)*
 
-The same placeholder is shown on the app's **About** page (`frontend/src/pages/AboutPage.tsx`).
+> The Product Manager Accelerator Program is designed to support PM professionals through every stage of their careers. From students looking for entry-level jobs to Directors looking to take on a leadership role, our program has helped over hundreds of students fulfill their career aspirations.
+>
+> Our Product Manager Accelerator community are ambitious and committed. Through our program they have learnt, honed and developed new PM and leadership skills, giving them a strong foundation for their future endeavors.
+>
+> Here are the examples of services we offer. Check out our website (link under my profile) to learn more about our services.
+>
+> 🚀 **PMA Pro**<br>
+> End-to-end product manager job hunting program that helps you master FAANG-level Product Management skills, conduct unlimited mock interviews, and gain job referrals through our largest alumni network. 25% of our offers came from tier 1 companies and get paid as high as $800K/year.
+>
+> 🚀 **AI PM Bootcamp**<br>
+> Gain hands-on AI Product Management skills by building a real-life AI product with a team of AI Engineers, data scientists, and designers. We will also help you launch your product with real user engagement using our 100,000+ PM community and social media channels.
+>
+> 🚀 **PMA Power Skills**<br>
+> Designed for existing product managers to sharpen their product management skills, leadership skills, and executive presentation skills
+>
+> 🚀 **PMA Leader**<br>
+> We help you accelerate your product management career, get promoted to Director and product executive levels, and win in the board room.
+>
+> 🚀 **1:1 Resume Review**<br>
+> We help you rewrite your killer product manager resume to stand out from the crowd, with an interview guarantee. Get started by using our FREE killer PM resume template used by over 14,000 product managers. https://www.drnancyli.com/pmresume
+>
+> 🚀 We also published over 500+ free training and courses. Please go to my YouTube channel https://www.youtube.com/c/drnancyli and Instagram @drnancyli to start learning for free today.
+
+The same description appears on the app's **About** page (`frontend/src/pages/AboutPage.tsx`).
