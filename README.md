@@ -1,6 +1,7 @@
 # ⛅ Traveler's Weather: Full-Stack Weather App
 
 **Author:** Nirmal Kumar Marimuthu · PM Accelerator AI Engineer Intern assessment
+
 **Completed:** Tech Assessment #1 (Frontend) + #2 (Backend), i.e. Full Stack
 
 A web app for travelers: enter any location (city, zip/postal code, landmark or GPS coordinates) or use your current location to get live weather, a 5-day forecast, UV, wind, rain chance, air quality and a "what to pack" list. Save trips (location + date range) to a database with full CRUD, export them to JSON / CSV / XML / Markdown / PDF, and explore each place on a map with YouTube travel videos.
