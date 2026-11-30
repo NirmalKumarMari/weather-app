@@ -1,3 +1,29 @@
+// The PM Accelerator text below is copied word for word from the
+// "Overview" section of https://www.linkedin.com/school/pmaccelerator/about/
+const SERVICES: { name: string; text: string; link?: string }[] = [
+  {
+    name: 'PMA Pro',
+    text: 'End-to-end product manager job hunting program that helps you master FAANG-level Product Management skills, conduct unlimited mock interviews, and gain job referrals through our largest alumni network. 25% of our offers came from tier 1 companies and get paid as high as $800K/year.',
+  },
+  {
+    name: 'AI PM Bootcamp',
+    text: 'Gain hands-on AI Product Management skills by building a real-life AI product with a team of AI Engineers, data scientists, and designers. We will also help you launch your product with real user engagement using our 100,000+ PM community and social media channels.',
+  },
+  {
+    name: 'PMA Power Skills',
+    text: 'Designed for existing product managers to sharpen their product management skills, leadership skills, and executive presentation skills',
+  },
+  {
+    name: 'PMA Leader',
+    text: 'We help you accelerate your product management career, get promoted to Director and product executive levels, and win in the board room.',
+  },
+  {
+    name: '1:1 Resume Review',
+    text: 'We help you rewrite your killer product manager resume to stand out from the crowd, with an interview guarantee. Get started by using our FREE killer PM resume template used by over 14,000 product managers.',
+    link: 'https://www.drnancyli.com/pmresume',
+  },
+]
+
 export default function AboutPage() {
   return (
     <>
@@ -18,17 +44,40 @@ export default function AboutPage() {
 
       <section className="card pm-accelerator" id="pm-accelerator">
         <h2>About PM Accelerator</h2>
-        {/* ======================================================================
-            TODO (Nirmal): PLACEHOLDER. Paste the official company description
-            from PM Accelerator's LinkedIn page ("Product Manager Accelerator")
-            here. Do not edit it; use their exact wording.
-            ====================================================================== */}
-        <div className="placeholder" role="note">
-          <strong>[PLACEHOLDER: PM Accelerator description]</strong>
-          <p>The official description from PM Accelerator's LinkedIn page will go here.</p>
-        </div>
+        <p>
+          The Product Manager Accelerator Program is designed to support PM professionals through every stage of their careers. From students
+          looking for entry-level jobs to Directors looking to take on a leadership role, our program has helped over hundreds of students
+          fulfill their career aspirations.
+        </p>
+        <p>
+          Our Product Manager Accelerator community are ambitious and committed. Through our program they have learnt, honed and developed new
+          PM and leadership skills, giving them a strong foundation for their future endeavors.
+        </p>
+        <p>Here are the examples of services we offer. Check out our website (link under my profile) to learn more about our services.</p>
+        <ul className="pma-services">
+          {SERVICES.map((s) => (
+            <li key={s.name}>
+              🚀 <strong>{s.name}</strong>
+              <br />
+              {s.text}
+              {s.link && (
+                <>
+                  {' '}
+                  <a href={s.link} target="_blank" rel="noreferrer">{s.link}</a>
+                </>
+              )}
+            </li>
+          ))}
+          <li>
+            🚀 We also published over 500+ free training and courses. Please go to my YouTube channel{' '}
+            <a href="https://www.youtube.com/c/drnancyli" target="_blank" rel="noreferrer">https://www.youtube.com/c/drnancyli</a> and Instagram
+            @drnancyli to start learning for free today.
+          </li>
+        </ul>
         <p className="small">
-          Learn more on <a href="https://www.linkedin.com/company/pmaccelerator/" target="_blank" rel="noreferrer">PM Accelerator's LinkedIn page</a>.
+          Source: <a href="https://www.linkedin.com/school/pmaccelerator/about/" target="_blank" rel="noreferrer">Product Manager Accelerator on LinkedIn</a>
+          {' · '}
+          Website: <a href="https://www.pmaccelerator.io/" target="_blank" rel="noreferrer">pmaccelerator.io</a>
         </p>
       </section>
     </>
