@@ -1,15 +1,13 @@
 # ⛅ Traveler's Weather: Full-Stack Weather App
 
-**Author:** Nirmal Kumar Marimuthu
-**Built for:** PM Accelerator, AI Engineer Intern Technical Assessment
-**Assessments completed:** ✅ **Tech Assessment #1 (Frontend)** and ✅ **Tech Assessment #2 (Backend)**, i.e. Full Stack.
+**Author:** Nirmal Kumar Marimuthu · PM Accelerator AI Engineer Intern assessment
+**Completed:** Tech Assessment #1 (Frontend) + #2 (Backend), i.e. Full Stack
 
 A web app for travelers: enter any location (city, zip/postal code, landmark or GPS coordinates) or use your current location to get live weather, a 5-day forecast, UV, wind, rain chance, air quality and a "what to pack" list. Save trips (location + date range) to a database with full CRUD, export them to JSON / CSV / XML / Markdown / PDF, and explore each place on a map with YouTube travel videos.
 
 ---
 
 ## Table of contents
-1. [Features mapped to the assessment](#features-mapped-to-the-assessment)
 2. [Architecture](#architecture)
 3. [Project structure](#project-structure)
 4. [Setup & run](#setup--run)
@@ -28,7 +26,7 @@ A web app for travelers: enter any location (city, zip/postal code, landmark or 
 | Requirement | Where / how |
 |---|---|
 | Enter a location: zip/postal code, GPS coordinates, landmarks, town, city | One search box (`SearchBar.tsx`); the backend detects the input type. Example chips: `Tokyo`, `Paris, Texas`, `10001`, `SW1A 1AA`, `Eiffel Tower`, `47.6, -122.3` |
-| Weather for the user's current location | "📍 Use my current location" → browser Geolocation API → `/api/weather/overview?lat&lon` (reverse-geocoded to a place name) |
+| Weather for the user's current location | "Use my current location" → browser Geolocation API → `/api/weather/overview?lat&lon` (reverse-geocoded to a place name) |
 | Show weather clearly with useful details | `CurrentWeatherCard.tsx`: temp, feels-like, humidity, wind + gusts + direction, UV (with band), rain chance, **air quality (US AQI)**, sunrise/sunset, today's high/low |
 | Icons / images | WMO weather code → day/night-aware emoji icons (`utils/weather.ts`) |
 | **1.1 Five-day forecast** | `ForecastGrid.tsx`: responsive CSS grid (5 across on desktop, wraps on tablet, 2 columns on phone) |
